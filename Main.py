@@ -117,28 +117,23 @@ def calculate_travel_matrix(locations, transport_mode):
             print("Incomplete route response:", result)
             continue
 
+        print("DEBUG - Full route result:", result)
+
         seconds = float(
             result["duration"].removesuffix("s")
         )
 
-        print("DEBUG - Full route result:", result)
-
-        print("DEBUG - Full route result:", result)
-
         meters = result.get("distanceMeters")
 
         if meters is None:
-            raise RuntimeError(f"Missing distanceMeters: {result}")
-
-        if meters is None:
             raise RuntimeError(
-                f"Google returned no distanceMeters for route {i} -> {j}. "
-                f"Full response: {result}"
-    )
+                f"Missing distanceMeters for route {i} -> {j}: {result}"
+            )
 
         time_matrix[i][j] = seconds / 60
         distance_matrix[i][j] = meters / 1000
-
+        
+        
     # Check that Google returned all expected pairs
     if len(results) != n * n:
         raise RuntimeError(
