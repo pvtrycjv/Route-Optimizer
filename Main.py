@@ -121,7 +121,15 @@ def calculate_travel_matrix(locations, transport_mode):
             result["duration"].removesuffix("s")
         )
 
-        meters = result["distanceMeters"]
+        print("DEBUG - Full route result:", result)
+
+        meters = result.get("distanceMeters")
+
+        if meters is None:
+            raise RuntimeError(
+                f"Google returned no distanceMeters for route {i} -> {j}. "
+                f"Full response: {result}"
+    )
 
         time_matrix[i][j] = seconds / 60
         distance_matrix[i][j] = meters / 1000
