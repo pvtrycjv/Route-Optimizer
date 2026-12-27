@@ -94,7 +94,6 @@ def calculate_travel_matrix(locations, transport_mode):
         distance_matrix[i][i] = 0
 
     # Process Google's response
-    # Process Google's response
     for result in results:
 
         i = result["originIndex"]
@@ -154,17 +153,6 @@ def calculate_travel_matrix(locations, transport_mode):
 
     return time_matrix, distance_matrix
     
-
-    # Check that Google returned all expected pairs
-    if len(results) != n * n:
-        raise RuntimeError(
-            f"Incomplete matrix: expected {n*n} "
-            f"results, received {len(results)}."
-        )
-
-    print("Travel matrix calculated successfully!")
-
-    return time_matrix, distance_matrix
 
 
 # ==========================================
