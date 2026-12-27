@@ -94,6 +94,7 @@ def calculate_travel_matrix(locations, transport_mode):
         distance_matrix[i][i] = 0
 
     # Process Google's response
+    # Process Google's response
     for result in results:
 
         i = result["originIndex"]
@@ -103,19 +104,56 @@ def calculate_travel_matrix(locations, transport_mode):
             "status", {}
         ).get("code", 0)
 
-        if (
-            status_code == 0
-            and result.get("condition") == "ROUTE_EXISTS"
-        ):
+        condition = result.get("condition")
 
-            seconds = float(
-                result["duration"].removesuffix("s")
+        if status_code != 0 or condition != "ROUTE_EXISTS":
+            print(
+                f"No route: {locations[i]} -> {locations[j]}"
             )
+            print("Google response:", result)
+            continue
 
-            meters = result["distanceMeters"]
+        # Check that both values exist
+        if "distanceMeters" not in result or "duration" not in result:
+            print("Incomplete route response:", result)
+            continue
 
-            time_matrix[i][j] = seconds / 60
-            distance_matrix[i][j] = meters / 1000
+        seconds = float(
+            result["duration"].removesuffix("s")
+        )
+
+        meters = result["distanceMeters"]
+
+        time_matrix[i][j] = seconds / 60
+        distance_matrix[i][j] = meters / 1000
+
+    # Check that Google returned all expected pairs
+    if len(results) != n * n:
+        raise RuntimeError(
+            f"Incomplete matrix: expected {n*n} "
+            f"results, received {len(results)}."
+        )
+
+    # Check for unreachable locations
+    unreachable = []
+
+    for i in range(n):
+        for j in range(n):
+            if i != j and time_matrix[i][j] == float("inf"):
+                unreachable.append(
+                    f"{locations[i]} -> {locations[j]}"
+                )
+
+    if unreachable:
+        raise RuntimeError(
+            "Some routes could not be calculated:\n"
+            + "\n".join(unreachable)
+        )
+
+    print("Travel matrix calculated successfully!")
+
+    return time_matrix, distance_matrix
+    
 
     # Check that Google returned all expected pairs
     if len(results) != n * n:
