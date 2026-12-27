@@ -123,7 +123,12 @@ def calculate_travel_matrix(locations, transport_mode):
 
         print("DEBUG - Full route result:", result)
 
+        print("DEBUG - Full route result:", result)
+
         meters = result.get("distanceMeters")
+
+        if meters is None:
+            raise RuntimeError(f"Missing distanceMeters: {result}")
 
         if meters is None:
             raise RuntimeError(
