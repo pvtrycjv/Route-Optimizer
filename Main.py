@@ -53,11 +53,6 @@ def calculate_travel_matrix(locations, transport_mode):
     # Use current traffic estimates when driving
     if transport_mode == "DRIVE":
         body["routingPreference"] = "TRAFFIC_AWARE"
-        body["departureTime"] = (
-            datetime.now(timezone.utc)
-            .isoformat(timespec="seconds")
-            .replace("+00:00", "Z")
-        )
 
     # Public transport: calculate departures from now
     elif transport_mode == "TRANSIT":
