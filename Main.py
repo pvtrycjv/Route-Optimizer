@@ -3,14 +3,12 @@ import itertools
 from datetime import datetime, timezone
 
 import requests
-from dotenv import load_dotenv
 
 
 # ==========================================
 # 1. CONFIGURATION
 # ==========================================
 
-load_dotenv()
 
 API_KEY = os.getenv("GOOGLE_MAPS_API_KEY")
 
